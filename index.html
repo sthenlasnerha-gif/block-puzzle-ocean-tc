@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions – Block Puzzle Ocean</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean-deep:    #03314B;
+      --ocean-mid:     #0B5E8A;
+      --ocean-bright:  #1189C6;
+      --ocean-light:   #7EC8E3;
+      --ocean-pale:    #D6EEF8;
+      --foam:          #EAF6FC;
+      --sand:          #FDF6EC;
+      --text-main:     #0E2233;
+      --text-muted:    #4A6D85;
+      --text-light:    #8DAFC2;
+      --accent:        #F7A733;
+      --wave-1:        rgba(17,137,198,0.18);
+      --wave-2:        rgba(126,200,227,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--sand);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(165deg, var(--ocean-deep) 0%, var(--ocean-mid) 55%, var(--ocean-bright) 100%);
+      padding: 80px 24px 110px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.18;
+    }
+    .hero::before {
+      width: 600px; height: 600px;
+      background: var(--ocean-light);
+      top: -200px; left: -160px;
+    }
+    .hero::after {
+      width: 400px; height: 400px;
+      background: var(--ocean-bright);
+      bottom: -120px; right: -80px;
+    }
+
+    /* animated bubbles */
+    .bubbles { position: absolute; inset: 0; pointer-events: none; }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      animation: rise linear infinite;
+    }
+    .bubble:nth-child(1)  { width:18px;height:18px; left:10%;  animation-duration:8s;  animation-delay:0s;   }
+    .bubble:nth-child(2)  { width:10px;height:10px; left:25%;  animation-duration:11s; animation-delay:2s;   }
+    .bubble:nth-child(3)  { width:24px;height:24px; left:42%;  animation-duration:9s;  animation-delay:1s;   }
+    .bubble:nth-child(4)  { width:14px;height:14px; left:60%;  animation-duration:13s; animation-delay:3.5s; }
+    .bubble:nth-child(5)  { width:8px; height:8px;  left:75%;  animation-duration:7s;  animation-delay:0.5s; }
+    .bubble:nth-child(6)  { width:20px;height:20px; left:88%;  animation-duration:10s; animation-delay:2.5s; }
+
+    @keyframes rise {
+      0%   { transform: translateY(120%) scale(1);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-30px) scale(1.1); opacity: 0; }
+    }
+
+    .wave-divider { display: block; width: 100%; margin-bottom: -2px; }
+
+    .hero-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.3));
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--ocean-light); }
+    .hero-badge {
+      display: inline-block;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── INTRO CARD ── */
+    .intro-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1.5px solid var(--ocean-pale);
+      padding: 32px 36px;
+      margin: -48px auto 40px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 8px 40px rgba(3,49,75,0.08);
+    }
+    .intro-card p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .intro-card strong { color: var(--ocean-mid); font-weight: 500; }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--ocean-pale);
+    }
+
+    .section-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--foam);
+      border: 1.5px solid var(--ocean-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .section p, .section li {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+    .section ul li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+    .section ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 14px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--ocean-bright);
+    }
+
+    .highlight-box {
+      background: var(--foam);
+      border-left: 4px solid var(--ocean-bright);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 20px;
+      margin-top: 14px;
+    }
+    .highlight-box p {
+      font-size: 14px;
+      color: var(--ocean-mid);
+    }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 100%);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      margin-top: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      top: -80px; right: -60px;
+    }
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .contact-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .contact-email {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 40px;
+      padding: 10px 28px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .contact-email:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--text-light);
+      border-top: 1px solid var(--ocean-pale);
+      margin-top: 24px;
+    }
+
+    /* ── DIVIDER ── */
+    .fish-divider {
+      text-align: center;
+      color: var(--ocean-light);
+      font-size: 20px;
+      margin: 8px 0 32px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="bubbles">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  </div>
+  <div class="hero-icon">🌊</div>
+  <h1>Block Puzzle <span>Ocean</span></h1>
+  <p style="color:rgba(255,255,255,0.55);font-size:13px;position:relative;z-index:2;margin-top:4px;">Terms &amp; Conditions</p>
+  <div class="hero-badge">🐠 &nbsp;Effective Date: April 15, 2026</div>
+
+  <!-- Wave SVG -->
+  <svg class="wave-divider" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="#FDF6EC"/>
+  </svg>
+</header>
+
+<div class="container">
+
+  <!-- INTRO CARD -->
+  <div class="intro-card">
+    <p>
+      Please read these Terms &amp; Conditions carefully before using <strong>Block Puzzle Ocean</strong>. By downloading, installing, or playing the game, you agree to be bound by these terms. If you do not agree, please do not use the app.
+    </p>
+  </div>
+
+  <!-- 1. Acceptance of Terms -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <h2>1. Acceptance of Terms</h2>
+    </div>
+    <p>By accessing or using Block Puzzle Ocean (the "Game"), you confirm that you are at least 13 years of age and have the legal capacity to enter into these Terms. If you are under 13, you may only use the Game with the involvement and consent of a parent or legal guardian.</p>
+    <div class="highlight-box">
+      <p>📋 &nbsp;These Terms constitute a legally binding agreement between you and the developer of Block Puzzle Ocean. Your continued use of the Game constitutes acceptance of any updates to these Terms.</p>
+    </div>
+  </div>
+
+  <div class="fish-divider">〰 🐟 〰</div>
+
+  <!-- 2. License -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📄</div>
+      <h2>2. License to Use</h2>
+    </div>
+    <p>We grant you a limited, non-exclusive, non-transferable, revocable license to download and use Block Puzzle Ocean for your personal, non-commercial entertainment purposes, subject to these Terms.</p>
+    <p style="margin-top: 12px;">You may <strong>not</strong>:</p>
+    <ul>
+      <li>Copy, modify, or distribute the Game or any part of it</li>
+      <li>Reverse engineer, decompile, or disassemble the Game</li>
+      <li>Use the Game for any commercial purpose without our prior written consent</li>
+      <li>Remove or alter any proprietary notices, labels, or marks in the Game</li>
+      <li>Use cheats, bots, automation tools, or any unauthorized third-party software</li>
+    </ul>
+  </div>
+
+  <div class="fish-divider">〰 🐡 〰</div>
+
+  <!-- 3. Intellectual Property -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎨</div>
+      <h2>3. Intellectual Property</h2>
+    </div>
+    <p>All content within Block Puzzle Ocean — including but not limited to graphics, artwork, animations, sounds, music, game mechanics, and code — is the exclusive property of the developer and is protected by applicable intellectual property laws.</p>
+    <div class="highlight-box">
+      <p>🔒 &nbsp;Nothing in these Terms transfers any ownership rights to you. You receive only the limited license described above.</p>
+    </div>
+  </div>
+
+  <div class="fish-divider">〰 🦀 〰</div>
+
+  <!-- 4. In-App Purchases -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💎</div>
+      <h2>4. In-App Purchases</h2>
+    </div>
+    <p>Block Puzzle Ocean may offer optional in-app purchases (such as removing ads or purchasing in-game items). By making a purchase, you agree to the following:</p>
+    <ul>
+      <li>All purchases are processed through the respective app store (Google Play or Apple App Store) and are subject to their terms.</li>
+      <li>In-app purchases are <strong>non-refundable</strong> unless required by applicable law.</li>
+      <li>Virtual items or currencies have no real-world monetary value and cannot be transferred or exchanged.</li>
+      <li>We reserve the right to modify, discontinue, or remove in-app items at any time.</li>
+    </ul>
+  </div>
+
+  <div class="fish-divider">〰 🐙 〰</div>
+
+  <!-- 5. Advertisements -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📢</div>
+      <h2>5. Advertisements</h2>
+    </div>
+    <p>The Game may display advertisements provided by third-party ad networks. These ads help us keep the Game free to play. We are not responsible for the content of third-party advertisements. By using the Game, you consent to the display of such advertisements in accordance with our Privacy Policy.</p>
+  </div>
+
+  <div class="fish-divider">〰 🐚 〰</div>
+
+  <!-- 6. User Conduct -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <h2>6. Acceptable Use</h2>
+    </div>
+    <p>You agree to use Block Puzzle Ocean only for lawful purposes. You must not use the Game in any way that:</p>
+    <ul>
+      <li>Violates any applicable local, national, or international law or regulation</li>
+      <li>Harms, threatens, or harasses other users or third parties</li>
+      <li>Attempts to gain unauthorized access to any systems or data</li>
+      <li>Interferes with or disrupts the integrity or performance of the Game</li>
+      <li>Introduces malware, viruses, or any other harmful code</li>
+    </ul>
+  </div>
+
+  <div class="fish-divider">〰 🦈 〰</div>
+
+  <!-- 7. Disclaimer of Warranties -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">⚠️</div>
+      <h2>7. Disclaimer of Warranties</h2>
+    </div>
+    <p>Block Puzzle Ocean is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis, without warranties of any kind, either express or implied. We do not warrant that the Game will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+    <div class="highlight-box">
+      <p>🌐 &nbsp;To the fullest extent permitted by law, we disclaim all warranties, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+    </div>
+  </div>
+
+  <div class="fish-divider">〰 🌊 〰</div>
+
+  <!-- 8. Limitation of Liability -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛡️</div>
+      <h2>8. Limitation of Liability</h2>
+    </div>
+    <p>To the maximum extent permitted by applicable law, the developer of Block Puzzle Ocean shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Game — including loss of data, loss of profits, or any other intangible losses.</p>
+  </div>
+
+  <div class="fish-divider">〰 🐬 〰</div>
+
+  <!-- 9. Termination -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🚫</div>
+      <h2>9. Termination</h2>
+    </div>
+    <p>We reserve the right to suspend or terminate your access to Block Puzzle Ocean at our sole discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties. Upon termination, your license to use the Game will immediately cease.</p>
+  </div>
+
+  <div class="fish-divider">〰 🐠 〰</div>
+
+  <!-- 10. Governing Law -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <h2>10. Governing Law</h2>
+    </div>
+    <p>These Terms shall be governed by and construed in accordance with applicable laws. Any disputes arising from these Terms or your use of the Game shall be subject to the exclusive jurisdiction of the competent courts in the developer's place of business.</p>
+  </div>
+
+  <div class="fish-divider">〰 🌿 〰</div>
+
+  <!-- 11. Changes to Terms -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📝</div>
+      <h2>11. Changes to These Terms</h2>
+    </div>
+    <p>We may update these Terms &amp; Conditions from time to time to reflect changes in the Game, our practices, or for legal and regulatory reasons. When we make changes, we will revise the effective date at the top of this page. Your continued use of the Game after any changes constitutes your acceptance of the updated Terms.</p>
+  </div>
+
+  <!-- CONTACT CARD -->
+  <div class="contact-card">
+    <h3>📬 &nbsp;Contact Us</h3>
+    <p>Have questions about these Terms &amp; Conditions? We'd love to hear from you.</p>
+    <a class="contact-email" href="mailto:mdfuture.13@gmail.com">mdfuture.13@gmail.com</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; 2026 Block Puzzle Ocean &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; 🌊
+</footer>
+
+</body>
+</html>
